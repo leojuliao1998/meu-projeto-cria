@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* O corpo do celular/app */
+.container {
+    width: 390px;
+    min-height: 800px; /* Mantém a altura parecida com a de um smartphone */
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    
+    /* Flexbox ajuda a organizar os itens do topo ao rodapé */
+    display: flex;
+    flex-direction: column; 
+    position: relative;
+}
+
+/* Área central (onde ficam os botões, mapas, chat) */
+.content {
+    flex: 1; /* Ocupa todo o espaço vazio, garantindo que o rodapé vá para o final */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ESTILOS DO CABEÇALHO E BUSCA --- */
+header {
+    background: #002d72;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    color: #ffc400;
+}
+
+.busca, .pontos, .assistente, .sessao-generica {
+    padding: 20px;
+}
+
+.busca h2, .sessao-generica h2 {
+    margin-bottom: 15px;
+}
+
+.campo-busca {
+    display: flex;
+    gap: 10px;
+}
+
+.campo-busca input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.campo-busca button {
+    background: #ffc400;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.ia {
+    margin-top: 15px;
+    width: 100%;
+    padding: 14px;
+    background: #002d72;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.card {
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* --- ESTILOS DO CHAT DA IA --- */
+.chat {
+    margin-top: 15px;
+}
+
+.usuario {
+    background: #ffc400;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.ia-msg {
+    background: #e8eefc;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+/* --- ESTILOS DO MAPA E PERFIL --- */
+.mapa-placeholder, #map {
+    width: 100%;
+    height: 350px;
+    background: #e0e0e0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+.status-gps {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.perfil-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.perfil-info h3 { 
+    margin-top: 10px; 
+}
+
+/* --- ESTILOS DO RODAPÉ --- */
+footer {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    border-top: 1px solid #ddd;
+    padding: 15px;
+    margin-top: auto; /* Empurra o rodapé obrigatoriamente para a base do container */
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-btn:hover {
+    color: #002d72;
+    font-weight: bold;
+}
+
+/* --- TELAS DE LOGIN E CADASTRO --- */
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Centraliza verticalmente o conteúdo de login */
+    padding: 30px 20px;
+    text-align: center;
+    background: white;
+}
+
+.auth-logo {
+    font-size: 2.5em;
+    color: #002d72;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.auth-logo span {
+    color: #ffc400;
+}
+
+.auth-subtitle {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-form input {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: #002d72;
+}
+
+.btn-entrar {
+    background: #002d72;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-cadastrar {
+    background: white;
+    color: #002d72;
+    padding: 15px;
+    border: 2px solid #002d72;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.esqueci-senha {
+    color: #002d72;
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+/* ===== LOGIN NOVO ===== */
+
+.login-topo {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.logo-login {
+    width: 220px;
+    max-width: 80%;
+}
+
+.login-centro {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.input-icon {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #dcdcdc;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.input-icon span {
+    padding: 0 15px;
+    font-size: 20px;
+    color: #002d72;
+}
+
+.input-icon input {
+    border: none;
+    flex: 1;
+    padding: 16px;
+    font-size: 16px;
+    outline: none;
+}
+
+.btn-entrar {
+    width: 100%;
+    background: #002d72;
+    border-radius: 15px;
+    height: 55px;
+    font-size: 24px;
+}
+
+.login-paisagem {
+    width: 100%;
+    margin-top: auto;
+}
+
+.login-paisagem img {
+    width: 100%;
+    display: block;
+}
+
+.esqueci-senha {
+    display: block;
+    text-align: right;
+    color: #002d72;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.esqueci-senha:hover {
+    text-decoration: underline;
+}
+
+.btn-cadastro-login {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 14px;
+    border: 2px solid #002d72;
+    border-radius: 15px;
+    color: #002d72;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-cadastro-login:hover {
+    background: #002d72;
+    color: white;
+}
