@@ -346,3 +346,8 @@ footer {
     background: #002d72;
     color: white;
 }
+
+.card a{
+    text-decoration: none;
+    color: black;
+}
